@@ -1,0 +1,10 @@
+<% const current = typeof selected !== "undefined" ? selected : ""; %>
+<div class="mb-3">
+  <label for="category" class="form-label">Category</label>
+  <select name="listing[category]" id="category" class="form-select" required>
+    <option value="" disabled <%= current ? "" : "selected" %>>Choose a category</option>
+    <% for (let c of categories) { %>
+      <option value="<%= c.value %>" <%= current === c.value ? "selected" : "" %>><%= c.value %></option>
+    <% } %>
+  </select>
+</div>

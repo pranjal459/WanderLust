@@ -1,0 +1,8 @@
+<% const active = typeof activeCategory !== "undefined" ? activeCategory : null; %>
+<% for (let c of categories) { %>
+  <a class="filter text-decoration-none text-reset text-center <%= active === c.value ? 'fw-bold border-bottom border-dark border-2' : '' %>"
+     href="<%= active === c.value ? '/listings' : '/listings?category=' + encodeURIComponent(c.value) %>">
+    <div><i class="<%= c.icon %>"></i></div>
+    <p><%= c.value %></p>
+  </a>
+<% } %>
