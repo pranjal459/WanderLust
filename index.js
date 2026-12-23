@@ -23,6 +23,9 @@ const reviewRouter = require ("./routes/review.js");
 const userRouter = require("./routes/user.js");
 const MONGO_URL = "mongodb://127.0.0.1:27017/WanderLust";
 
+const MongoStore = require("connect-mongo");
+const dbUrl = process.env.ATLAS_DB_URL;
+
 
 main()
 .then(() => {
@@ -31,7 +34,7 @@ main()
 .catch(err => console.log(err));
 
 async function main() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/WanderLust');
+  await mongoose.connect(dbUrl);;
 }
 
 app.locals.categories = require("./utils/categories.js"); // available in every view
@@ -43,15 +46,11 @@ app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname,"/public")));
 
 const sessionOptions = {
-    secret: "mysupersecretstring",
-    resave: false,
-    saveUninitialized : true,
-    cookie: {
-      expires : Date.now() + 7 * 24 * 60 * 60 * 1000,
-      maxAge : 7 * 24 * 60 * 60 * 1000,
-      httpOnly : true
-    },
-
+  store: MongoStore.create({ mongoUrl: dbUrl }),
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, httpOnly: true },
 };
 
 
@@ -72,8 +71,7 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-app.use( (req , res , next) => {
-    res.locals.success = req.flash("success");
+app.use( (req , res , next) => {    res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.curuser = req.user;
     next();
@@ -118,8 +116,6 @@ app.use((err ,req ,res ,next) => {
   res.status(statusCode).render("error.ejs",{message});
 });
 
-app.listen(8080 , () => {
-    console.log("server is listening on port 8080")
-})
-
+const port = process.env.PORT || 8080;
+app.listen(port, () => console.log(`server is listening on port ${port}`));
 
