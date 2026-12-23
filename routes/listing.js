@@ -4,10 +4,10 @@ const Listing = require ("../models/listing.js");
 const wrapAsync = require("../utils/wrapsbync.js");
 const { listingSchema } = require("../schema.js");
 const {isloggedIn , isOwner ,validateListing } =require("../middleware.js");
-const listingcontroller = require("C:\\Users\\ypran\\Downloads\\Major Project 1\\controller\\listing.js")
-const multer  = require('multer')
-const {storage} = require("../cloudConfig.js")
-const upload = multer({ storage})
+const listingcontroller = require("../controller/listing.js");
+const multer  = require('multer');
+const {storage} = require("../cloudConfig.js");
+const upload = multer({ storage});
 
 
 router.route("/")

@@ -3,9 +3,9 @@ const router = express.Router({mergeParams: true});
 const wrapAsync = require("../utils/wrapsbync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const Review = require("../models/review.js");
-const Listing = require ("C:\\Users\\ypran\\Documents\\Major Project\\models\\listing.js");
+const Listing = require("../models/listing.js");
 const {isloggedIn , validateReview, isreviewAuthor} =require("../middleware.js");
-const reviewcontroller = require("C:\\Users\\ypran\\Documents\\Major Project\\controller\\review.js")
+const reviewcontroller = require("../controller/review.js");
 
 
 

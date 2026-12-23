@@ -8,12 +8,9 @@ module.exports.postreview = async (req , res) => {
  let newReview = new Review(req.body.review);
  newReview.author = req.user._id;
  console.log(newReview);
-console.log("review body:", req.body.review );
- listing.reviews.push(newReview);
-
+ console.log("review body:", req.body.review );
  await newReview.save();
- await listing.save();
-
+ await Listing.findByIdAndUpdate(listing._id, { $push: { reviews: newReview._id } });
 req.flash("success", "New Review Created");
  res.redirect(`/listings/${listing._id}`)
 }

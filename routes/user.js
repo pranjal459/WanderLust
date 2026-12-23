@@ -4,7 +4,7 @@ const ExpressError = require("../utils/ExpressError.js");
 const wrapAsync = require("../utils/wrapsbync.js");
 const User = require("../models/user.js");
 const{saveRedirectUrl} = require("../middleware.js");
-const usercontroller = require("C:\\Users\\ypran\\Documents\\Major Project\\controller\\user.js")
+const usercontroller = require("../controller/user.js");
 const passport = require("passport");
 
 

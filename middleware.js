@@ -1,4 +1,4 @@
-const Listing = require("C:\\Users\\ypran\\Downloads\\Major Project 1\\models\\listing.js");
+const Listing = require("./models/listing.js");
 const { listingSchema , reviewSchema } = require("./schema.js");
 const ExpressError = require("./utils/ExpressError.js");
 const Review = require("./models/review.js");
